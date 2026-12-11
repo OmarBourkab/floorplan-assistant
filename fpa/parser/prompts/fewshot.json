@@ -1,0 +1,98 @@
+[
+ {
+  "brief": "One-level apartment, 196 m²: two bedrooms, 4 bathrooms, an open-plan kitchen and living area and three terraces. It should have the entrance on the east side.",
+  "output": {
+   "counts": {
+    "balcony": 3,
+    "bathroom": 4,
+    "bedroom": 2,
+    "kitchen": 1,
+    "living": 1
+   },
+   "area": 196.0,
+   "entrance": "E",
+   "storeys": 1,
+   "adjacency_types": [
+    [
+     "kitchen",
+     "living"
+    ]
+   ]
+  }
+ },
+ {
+  "brief": "I need a home, about 280 m², with three bedrooms, 2 bathrooms, an open-plan kitchen and living area and three balconies (one of them off the living room) with a ground floor and one upper floor. It should have the entrance on the north side.",
+  "output": {
+   "counts": {
+    "balcony": 3,
+    "bathroom": 2,
+    "bedroom": 3,
+    "kitchen": 1,
+    "living": 1
+   },
+   "area": 280.0,
+   "entrance": "N",
+   "storeys": 2,
+   "adjacency_types": [
+    [
+     "kitchen",
+     "living"
+    ],
+    [
+     "balcony",
+     "living"
+    ]
+   ]
+  }
+ },
+ {
+  "brief": "A three-level residence (264 square metres) with two bedrooms, two WCs, an open-plan kitchen and living area, a master bedroom with en-suite bathroom and one terrace, and a west-facing entrance.",
+  "output": {
+   "counts": {
+    "balcony": 1,
+    "bathroom": 2,
+    "bedroom": 2,
+    "kitchen": 1,
+    "living": 1
+   },
+   "area": 264.0,
+   "entrance": "W",
+   "storeys": 3,
+   "adjacency_types": [
+    [
+     "kitchen",
+     "living"
+    ],
+    [
+     "bedroom",
+     "bathroom"
+    ]
+   ]
+  }
+ },
+ {
+  "brief": "I need a single storey house, 111 m², with two bed rooms, two WCs, a kitchen open to the living room and a terrace next to the living room. It should have entry from the east.",
+  "output": {
+   "counts": {
+    "balcony": 1,
+    "bathroom": 2,
+    "bedroom": 2,
+    "kitchen": 1,
+    "living": 1
+   },
+   "area": 111.0,
+   "entrance": "E",
+   "storeys": 1,
+   "adjacency_types": [
+    [
+     "kitchen",
+     "living"
+    ],
+    [
+     "balcony",
+     "living"
+    ]
+   ]
+  }
+ }
+]

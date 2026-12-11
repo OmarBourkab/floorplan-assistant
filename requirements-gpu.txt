@@ -1,0 +1,12 @@
+# GPU training/inference (diffusion generator, LLM parser, voxel detailing).
+# RTX 50-series (Blackwell, sm_120) needs PyTorch >= 2.7 built for CUDA 12.8+.
+# Install torch FIRST from the PyTorch index, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+# then:  pip install -r requirements-gpu.txt
+-r requirements.txt
+diffusers>=0.30
+transformers>=4.44
+peft>=0.12
+accelerate>=0.30
+safetensors>=0.4
+bitsandbytes>=0.45   # 8-bit AdamW + 4-bit LLM; >= 0.45 supports Blackwell

@@ -1,0 +1,10 @@
+name: fpa
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements.txt
+# GPU:  conda activate fpa
+#       pip install torch --index-url https://download.pytorch.org/whl/cu128
+#       pip install -r requirements-gpu.txt

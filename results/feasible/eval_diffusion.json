@@ -1,0 +1,132 @@
+{
+ "config_hash": "00ccfc4019e6",
+ "generator": "diffusion",
+ "n_test_plans": 100,
+ "split": "test",
+ "E1_vectorizer": {
+  "mean_iou": 0.9641,
+  "iou_ci95": [
+   0.9509,
+   0.9767
+  ],
+  "min_iou": 0.7848,
+  "share_iou_ge_0.85": 0.85,
+  "short_junction_gaps_lt_0.5m": 2,
+  "median_ms": 264.6
+ },
+ "E3_flag_rate_dataset_plans": {
+  "flagged_share": 0.95,
+  "by_rule_share": {
+   "egress": 0.25,
+   "load_path": 0.2,
+   "room_area": 0.02,
+   "room_width": 0.01,
+   "span": 0.9
+  },
+  "feasible_plans": 5
+ },
+ "E4_closed_loop": {
+  "n_briefs": 30,
+  "single_batch_B3_like": {
+   "validated_share": 0.1667,
+   "validated_ci95": [
+    0.0333,
+    0.3
+   ],
+   "room_count_compliance": 0.0,
+   "adjacency_compliance": 1.0,
+   "area_within_10pct": 0.8,
+   "median_batch_s": 7.111,
+   "median_total_s": 7.119,
+   "max_total_s": 14.469,
+   "mean_cycles_when_validated": 0.0
+  },
+  "closed_loop_B4_like": {
+   "validated_share": 0.3667,
+   "validated_ci95": [
+    0.2,
+    0.5333
+   ],
+   "room_count_compliance": 0.0909,
+   "adjacency_compliance": 0.8939,
+   "area_within_10pct": 0.6364,
+   "median_batch_s": 6.881,
+   "median_total_s": 26.383,
+   "max_total_s": 52.357,
+   "mean_cycles_when_validated": 0.909
+  },
+  "feasible_briefs_only": {
+   "n": 2,
+   "loop_validated_share": 0.5
+  },
+  "every_forwarded_plan_valid": true
+ },
+ "E2_mutation_detection": {
+  "egress": {
+   "n": 16,
+   "detection_rate": 1.0
+  },
+  "load_path": {
+   "n": 16,
+   "detection_rate": 1.0
+  },
+  "room_area": {
+   "n": 16,
+   "detection_rate": 1.0
+  },
+  "span": {
+   "n": 16,
+   "detection_rate": 1.0
+  }
+ },
+ "E5_parser_rules_backend": {
+  "template_briefs": 300,
+  "schema_valid": 1.0,
+  "counts_exact": 0.98,
+  "entrance": 1.0,
+  "area_1pct": 1.0,
+  "free_form_briefs": 12,
+  "free_form_fully_correct": 1.0
+ },
+ "E6_exports": {
+  "n": 11,
+  "dxf_zero_audit_errors": 1.0,
+  "obj_valid": 1.0,
+  "ifc_parses": 1.0,
+  "median_3d_export_s": 0.206
+ },
+ "E7_storeys": {
+  "n_briefs": 17,
+  "hand_written": 11,
+  "storeys_parsed_correctly": 1.0,
+  "single_batch": {
+   "validated_share": 0.0,
+   "validated_ci95": [
+    0.0,
+    0.0
+   ],
+   "floors_validated_share": 0.0196,
+   "stair_iou_min": null,
+   "upper_bearing_walls_supported": null,
+   "room_count_compliance": null,
+   "area_within_10pct": null,
+   "median_total_s": 6.525
+  },
+  "closed_loop": {
+   "validated_share": 0.0,
+   "validated_ci95": [
+    0.0,
+    0.0
+   ],
+   "floors_validated_share": 0.0196,
+   "stair_iou_min": null,
+   "upper_bearing_walls_supported": null,
+   "room_count_compliance": null,
+   "area_within_10pct": null,
+   "median_total_s": 26.111
+  },
+  "exports_valid": null,
+  "exports_checked": 0
+ },
+ "seconds": 1726.0
+}

@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local settings
+.env
+.env.*
+
+# Datasets (too large for GitHub; see README for how to download)
+/data/
+
+# Model weights and training runs (too large for GitHub)
+/checkpoints/
+/runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# Hugging Face cache, if it was put inside the project
+.cache/
+hf_cache/
+
+# Evaluation: keep the JSON results, skip bulky images
+/results/diag/
+/results/**/*.png
+
+# Packaging
+*.zip
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

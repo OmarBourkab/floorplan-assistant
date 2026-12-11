@@ -1,0 +1,65 @@
+# Default configuration. Every experiment is a YAML file; its hash is logged
+# with every run (report Section 6.9). Thresholds of the rule engine are fixed
+# a priori (Table 13) and are never tuned on any split.
+
+seed: 42
+
+raster:
+  size: 512            # working resolution (256 for debugging)
+  px_per_m: 20.0       # 512 px = 25.6 m canvas; plans larger than max_extent_m are filtered
+  max_extent_m: 24.0
+
+rules:                 # Table 13
+  max_span_m: 5.0
+  min_area_habitable_m2: 6.5
+  min_area_kitchen_m2: 4.0
+  min_area_bathroom_m2: 2.5
+  min_area_stair_m2: 3.0
+  min_width_habitable_m: 2.1
+  snap_tol_m: 0.15
+  bearing_share: 0.5
+  bearing_mode: supported   # supported (default, issue I-07) | extent_share (Table 13 original)
+  min_bearing_m: 2.0
+  storey_height_m: 2.7      # floor to ceiling; slabs are 0.2 m, so 2.9 m floor to floor
+  stair_iou_min: 0.7        # vertical check: stair core over the stair below
+  vertical_support_share: 0.9   # vertical check: share of a bearing wall carried by the floor below
+  wall_thickness_m: {exterior: 0.25, bearing: 0.20, partition: 0.10}
+
+loop:
+  n_candidates: 4      # N
+  max_cycles: 3        # K
+  score_weights: [0.4, 0.4, 0.2]   # (alpha, beta, gamma) of Equation (8)
+  building_variants: 2  # multi-storey: buildings grown from the best validated ground floors
+
+building:
+  max_storeys: 3
+  stair_width_m: 2.3    # dogleg stair core (two flights + landing) for 2.9 m floor to floor
+  stair_length_m: 2.7
+
+generator:
+  backend: procedural  # procedural (B0, CPU) | diffusion (B3/B4, GPU)
+  diffusion:
+    base_model: stable-diffusion-v1-5/stable-diffusion-v1-5
+    lora_dir: checkpoints/lora
+    controlnet_dir: checkpoints/controlnet
+    steps: 25
+    guidance_scale: 7.5
+    use_controlnet: true     # false -> B2 (text-only conditioning)
+    use_parser: true         # false -> B1 (raw brief as prompt)
+
+parser:
+  backend: rules       # rules | slm (small model, fine-tuned or off the shelf) | openai (OpenAI-compatible, e.g. Ollama) | hf (local 4-bit 7B)
+  slm:
+    base_model: Qwen/Qwen2.5-0.5B-Instruct
+    adapter_dir: checkpoints/slm   # LoRA from scripts/train_slm.py; null -> off the shelf with few-shot examples
+  openai:
+    base_url: http://localhost:11434/v1
+    model: qwen2.5:7b-instruct
+    api_key_env: OPENAI_API_KEY
+  hf:
+    model: Qwen/Qwen2.5-7B-Instruct
+  max_retries: 2
+
+threed:
+  voxel_pitch_m: 0.1
+  detail_net: null     # path to trained voxel detailing checkpoint (optional, Section 5.5)

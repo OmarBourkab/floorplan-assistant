@@ -1,0 +1,104 @@
+E1/E3 {'mean_iou': 0.9785, 'iou_ci95': [0.9728, 0.9838], 'min_iou': 0.7973, 'share_iou_ge_0.85': 0.9067, 'short_junction_gaps_lt_0.5m': 6, 'median_ms': 51.3} {'flagged_share': 0.9133, 'by_rule_share': {'egress': 0.2133, 'load_path': 0.1733, 'room_area': 0.0367, 'room_width': 0.0067, 'span': 0.8667}, 'feasible_plans': 26} 18s
+E4 {"n_briefs": 150, "single_batch_B3_like": {"validated_share": 0.22, "validated_ci95": [0.16, 0.2933], "room_count_compliance": 1.0, "adjacency_compliance": 1.0, "area_within_10pct": 1.0, "median_batch_s": 0.264, "median_total_s": 0.271, "max_total_s": 0.561, "mean_cycles_when_validated": 0.0}, "closed_loop_B4_like": {"validated_share": 0.8667, "validated_ci95": [0.8067, 0.92], "room_count_compliance": 1.0, "adjacency_compliance": 1.0, "area_within_10pct": 1.0, "median_batch_s": 0.26, "median_total_s": 0.612, "max_total_s": 1.752, "mean_cycles_when_validated": 1.1}, "feasible_briefs_only": {"n": 8, "loop_validated_share": 1.0}, "every_forwarded_plan_valid": true} 163s
+E2 {'egress': {'n': 156, 'detection_rate': 1.0}, 'load_path': {'n': 155, 'detection_rate': 1.0}, 'room_area': {'n': 156, 'detection_rate': 1.0}, 'span': {'n': 155, 'detection_rate': 1.0}}
+E5 {'template_briefs': 900, 'schema_valid': 1.0, 'counts_exact': 0.9933, 'entrance': 1.0, 'area_1pct': 1.0, 'free_form_briefs': 12, 'free_form_fully_correct': 1.0}
+E6 {'n': 20, 'dxf_zero_audit_errors': 1.0, 'obj_valid': 1.0, 'ifc_parses': 1.0, 'median_3d_export_s': 0.087}
+{
+ "config_hash": "c734f81f10a6",
+ "generator": "procedural",
+ "n_test_plans": 300,
+ "split": "test",
+ "E1_vectorizer": {
+  "mean_iou": 0.9785,
+  "iou_ci95": [
+   0.9728,
+   0.9838
+  ],
+  "min_iou": 0.7973,
+  "share_iou_ge_0.85": 0.9067,
+  "short_junction_gaps_lt_0.5m": 6,
+  "median_ms": 51.3
+ },
+ "E3_flag_rate_dataset_plans": {
+  "flagged_share": 0.9133,
+  "by_rule_share": {
+   "egress": 0.2133,
+   "load_path": 0.1733,
+   "room_area": 0.0367,
+   "room_width": 0.0067,
+   "span": 0.8667
+  },
+  "feasible_plans": 26
+ },
+ "E4_closed_loop": {
+  "n_briefs": 150,
+  "single_batch_B3_like": {
+   "validated_share": 0.22,
+   "validated_ci95": [
+    0.16,
+    0.2933
+   ],
+   "room_count_compliance": 1.0,
+   "adjacency_compliance": 1.0,
+   "area_within_10pct": 1.0,
+   "median_batch_s": 0.264,
+   "median_total_s": 0.271,
+   "max_total_s": 0.561,
+   "mean_cycles_when_validated": 0.0
+  },
+  "closed_loop_B4_like": {
+   "validated_share": 0.8667,
+   "validated_ci95": [
+    0.8067,
+    0.92
+   ],
+   "room_count_compliance": 1.0,
+   "adjacency_compliance": 1.0,
+   "area_within_10pct": 1.0,
+   "median_batch_s": 0.26,
+   "median_total_s": 0.612,
+   "max_total_s": 1.752,
+   "mean_cycles_when_validated": 1.1
+  },
+  "feasible_briefs_only": {
+   "n": 8,
+   "loop_validated_share": 1.0
+  },
+  "every_forwarded_plan_valid": true
+ },
+ "E2_mutation_detection": {
+  "egress": {
+   "n": 156,
+   "detection_rate": 1.0
+  },
+  "load_path": {
+   "n": 155,
+   "detection_rate": 1.0
+  },
+  "room_area": {
+   "n": 156,
+   "detection_rate": 1.0
+  },
+  "span": {
+   "n": 155,
+   "detection_rate": 1.0
+  }
+ },
+ "E5_parser_rules_backend": {
+  "template_briefs": 900,
+  "schema_valid": 1.0,
+  "counts_exact": 0.9933,
+  "entrance": 1.0,
+  "area_1pct": 1.0,
+  "free_form_briefs": 12,
+  "free_form_fully_correct": 1.0
+ },
+ "E6_exports": {
+  "n": 20,
+  "dxf_zero_audit_errors": 1.0,
+  "obj_valid": 1.0,
+  "ifc_parses": 1.0,
+  "median_3d_export_s": 0.087
+ },
+ "seconds": 166.6
+}

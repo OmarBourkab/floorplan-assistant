@@ -1,0 +1,21 @@
+# As diffusion_feasible.yaml (ControlNet fine-tuned on the rule-compliant
+# plans), with a larger closed-loop budget: 5 rounds x 8 plans = up to 40
+# attempts per brief (instead of 3 x 4 = 12). Report results with the budget.
+generator:
+  backend: diffusion
+  diffusion:
+    lora_dir: checkpoints/lora
+    controlnet_dir: checkpoints/controlnet_feasible
+    use_controlnet: true
+    use_parser: true
+    resolution: 384   # the ControlNet was trained at 384 px (8 GB GPU); keep both the same
+    denoise: 3        # majority filter against colour speckles at room edges (1 = off)
+loop:
+  n_candidates: 8   # N: plans per round (generated 4 at a time on the GPU)
+  max_cycles: 5     # K: rounds
+rules:
+  min_room_fragment_m2: 2.0   # generated images: colour fragments below this join the room around them (default 0.8)
+# Ablations (Table 19):
+#   B1: use_parser: false, use_controlnet: false, lora_dir: checkpoints/lora_b1 (trained with --raw_brief)
+#   B2: use_parser: true,  use_controlnet: false
+#   B3: as B4, run_eval measures the single-batch rate ("single_batch_B3_like")

@@ -1,0 +1,132 @@
+{
+ "config_hash": "d0c42c78b0b1",
+ "generator": "procedural",
+ "n_test_plans": 300,
+ "split": "test",
+ "E1_vectorizer": {
+  "mean_iou": 0.9739,
+  "iou_ci95": [
+   0.9671,
+   0.9802
+  ],
+  "min_iou": 0.7908,
+  "share_iou_ge_0.85": 0.8833,
+  "short_junction_gaps_lt_0.5m": 9,
+  "median_ms": 109.8
+ },
+ "E3_flag_rate_dataset_plans": {
+  "flagged_share": 0.8767,
+  "by_rule_share": {
+   "egress": 0.22,
+   "load_path": 0.1767,
+   "room_area": 0.04,
+   "room_width": 0.0067,
+   "span": 0.81
+  },
+  "feasible_plans": 37
+ },
+ "E4_closed_loop": {
+  "n_briefs": 150,
+  "single_batch_B3_like": {
+   "validated_share": 0.24,
+   "validated_ci95": [
+    0.1733,
+    0.3133
+   ],
+   "room_count_compliance": 1.0,
+   "adjacency_compliance": 1.0,
+   "area_within_10pct": 1.0,
+   "median_batch_s": 0.247,
+   "median_total_s": 0.256,
+   "max_total_s": 0.751,
+   "mean_cycles_when_validated": 0.0
+  },
+  "closed_loop_B4_like": {
+   "validated_share": 0.8733,
+   "validated_ci95": [
+    0.82,
+    0.92
+   ],
+   "room_count_compliance": 1.0,
+   "adjacency_compliance": 1.0,
+   "area_within_10pct": 1.0,
+   "median_batch_s": 0.25,
+   "median_total_s": 0.526,
+   "max_total_s": 1.54,
+   "mean_cycles_when_validated": 0.939
+  },
+  "feasible_briefs_only": {
+   "n": 10,
+   "loop_validated_share": 1.0
+  },
+  "every_forwarded_plan_valid": true
+ },
+ "E2_mutation_detection": {
+  "egress": {
+   "n": 168,
+   "detection_rate": 1.0
+  },
+  "load_path": {
+   "n": 167,
+   "detection_rate": 1.0
+  },
+  "room_area": {
+   "n": 168,
+   "detection_rate": 1.0
+  },
+  "span": {
+   "n": 167,
+   "detection_rate": 1.0
+  }
+ },
+ "E5_parser_rules_backend": {
+  "template_briefs": 900,
+  "schema_valid": 1.0,
+  "counts_exact": 0.99,
+  "entrance": 1.0,
+  "area_1pct": 1.0,
+  "free_form_briefs": 12,
+  "free_form_fully_correct": 1.0
+ },
+ "E6_exports": {
+  "n": 20,
+  "dxf_zero_audit_errors": 1.0,
+  "obj_valid": 1.0,
+  "ifc_parses": 1.0,
+  "median_3d_export_s": 0.127
+ },
+ "E7_storeys": {
+  "n_briefs": 51,
+  "hand_written": 11,
+  "storeys_parsed_correctly": 1.0,
+  "single_batch": {
+   "validated_share": 0.2549,
+   "validated_ci95": [
+    0.1373,
+    0.3922
+   ],
+   "floors_validated_share": 0.2647,
+   "stair_iou_min": 0.866,
+   "upper_bearing_walls_supported": 1.0,
+   "room_count_compliance": 1.0,
+   "area_within_10pct": 1.0,
+   "median_total_s": 0.186
+  },
+  "closed_loop": {
+   "validated_share": 0.9804,
+   "validated_ci95": [
+    0.9412,
+    1.0
+   ],
+   "floors_validated_share": 0.9935,
+   "stair_iou_min": 0.842,
+   "upper_bearing_walls_supported": 1.0,
+   "room_count_compliance": 1.0,
+   "area_within_10pct": 1.0,
+   "median_total_s": 0.624
+  },
+  "exports_valid": 1.0,
+  "exports_checked": 10
+ },
+ "seconds": 226.2
+}

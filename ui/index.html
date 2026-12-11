@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor Plan Assistant</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/"}}</script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">▦</span> Floor Plan Assistant</div>
+  <div class="tag">Generative design with structural validation · early-design aid, not a structural certification</div>
+</header>
+<main>
+  <section class="panel input">
+    <h2>Brief</h2>
+    <textarea id="brief" rows="6">A single-story 120 m² residence with three bedrooms, two bathrooms, an open-plan kitchen and living area, a balcony off the living room and a south-facing entrance.</textarea>
+    <div class="examples">Examples:
+      <a href="#" class="ex" data-brief="A single-story 120 m² residence with three bedrooms, two bathrooms, an open-plan kitchen and living area, a balcony off the living room and a south-facing entrance.">1 storey</a>
+      <a href="#" class="ex" data-brief="A two-storey 150 m² house with three bedrooms, two bathrooms, a master bedroom with en-suite, an open-plan kitchen and living area, and an entrance from the east.">2 storeys</a>
+      <a href="#" class="ex" data-brief="A three-storey 240 m² family home with four bedrooms, three bathrooms, an open-plan kitchen and living area, two balconies and a south-facing entrance.">3 storeys</a>
+    </div>
+    <div class="row">
+      <label>Site width (m) <input id="bw" type="number" min="4" step="0.5" placeholder="auto"></label>
+      <label>Site depth (m) <input id="bd" type="number" min="4" step="0.5" placeholder="auto"></label>
+      <label>Seed <input id="seed" type="number" value="0"></label>
+    </div>
+    <button id="go">Generate plans</button>
+    <div id="status" class="status"></div>
+    <h3>Parsed specification</h3>
+    <pre id="spec" class="mono small">—</pre>
+    <h3>Progress</h3>
+    <pre id="log" class="mono small">—</pre>
+  </section>
+  <section class="panel results">
+    <div class="cands" id="cands"></div>
+    <div class="viewer">
+      <div class="plan-wrap">
+        <div class="vh"><h2 id="ptitle">Plan</h2><span id="badge"></span><button id="editbtn" class="ghost">Edit plan</button></div>
+        <div class="tabs" id="tabs"></div>
+        <div id="editbar" class="editbar" style="display:none">
+          <span>Drag a wall to move it (the rooms on both sides follow) · click a room to change its type · every change is re-checked</span>
+          <span class="btns"><button id="savebtn" disabled>Save as new plan</button><button id="discardbtn" class="ghost" disabled>Discard</button></span>
+          <div id="editmsg" class="editmsg"></div>
+        </div>
+        <div id="planbox"><div id="planhost"><svg id="plan" viewBox="0 0 100 100"></svg></div><select id="picker" style="display:none"></select></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="three-wrap">
+        <div class="vh"><h2>3D model</h2><label id="cutwrap" class="cut" style="display:none"><input type="checkbox" id="cut" checked> show floors up to the selected one</label><div class="exports" id="exports"></div></div>
+        <div id="three"></div>
+      </div>
+    </div>
+    <div class="report">
+      <h3>Validation report</h3>
+      <div id="report">—</div>
+      <h3>Compliance with the brief</h3>
+      <div id="metrics">—</div>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
