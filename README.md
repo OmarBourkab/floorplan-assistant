@@ -136,7 +136,6 @@ The fine-tuned SLM parses **3.6× more unseen phrasings** than the keyword rules
 
 <table>
 <tr>
-<td width="55%"><img src="documentation/demo_storeys.png" alt="Three-storey home with stacked 3D building"><br><sub><b>Multi-storey:</b> one tab per floor and a stacked 3D building.</sub></td>
 <td width="45%"><img src="documentation/demo_edit.png" alt="Edit mode: a wall is moved and the plan is re-checked"><br><sub><b>Edit mode:</b> drag a wall and the rules re-check the plan live.</sub></td>
 </tr>
 <tr>
@@ -292,16 +291,6 @@ floorplan-assistant/
 - With the diffusion model, the room count matches the brief on only **8%** of validated plans. The plans are structurally valid but often have a different number of rooms.
 - Multi-storey homes work with the procedural generator (98%) but **not yet with the diffusion model**, because ResPlan has very few stair plans.
 - The rule engine checks necessary conditions, not sufficient ones. It is an early-design assistant, not a structural certification.
-
-**Roadmap**
-
-- [ ] Longer diffusion training on a larger GPU
-- [ ] Synthetic rule-compliant training plans
-- [ ] Stronger room-count conditioning and more stair data for multi-storey diffusion
-- [ ] SLM synonym augmentation, and a comparison with a 7B LLM through Ollama
-- [x] Fine-tuning on rule-compliant plans (0% → 80% validated)
-- [x] Fine-tuned SLM parser (16.5% → 59.5% on unseen phrasing)
-- [x] Multi-storey homes and plan editing
 
 ## Licence and credits
 
